@@ -1,15 +1,25 @@
 package com.example.calendar;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
+
 import java.time.LocalDate;
 
+@Entity
 public class Event {
-    private String event;
-    private LocalDate date;
 
-//    public Event(String event, LocalDate date) {
-//        this.event = event;
-//        this.date = date;
-//    }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @NotNull
+    private String event;
+
+    @NotNull
+    private LocalDate date;
 
     public String getEvent() {
         return event;
